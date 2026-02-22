@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Full-Stack Next.js 16 + Convex + Better Auth
 
-## Getting Started
+Этот проект — демонстрация архитектурных подходов и технологий современной Full-stack разработки. В центре внимания — производительность, типобезопасность и взаимодействие данных в реальном времени.
 
-First, run the development server:
+## Технологический стек
+- **Core:** Next.js 16 (App Router), React 19, TypeScript
+- **Backend & Database:** Convex (Software-Defined Database)
+- **Authentication:** Better Auth (интеграция с базой данных Convex)
+- **Styling:** SCSS Modules / Tailwind CSS + shadcn/ui
+- **Validation:** React Hook Form + Zod
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Ключевые архитектурные решения
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 1. Реактивность (Real-time)
+Использование реактивного движка Convex для мгновенного обновления UI без использования классических REST/GraphQL запросов и ручного управления кэшем.
+*   **Presence:** Отслеживание статуса пользователей онлайн.
+*   **Live Comments:** Система комментариев с мгновенным отображением.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 2. Серверная логика
+*   **Streaming SSR:** Использование `Suspense` и серверных компонентов для постепенной загрузки страницы и улучшения метрик LCP/FCP.
+*   **Server Actions & Mutations:** Разделение логики получения данных и их изменения на уровне сервера.
+*   **Multi-layered Auth:** Защита маршрутов через Proxy (Middleware) на уровне Edge Runtime и валидация сессий в Server Components.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Работа с медиа
+*   **Image Storage:** Реализация загрузки изображений через Presigned URLs напрямую в облачное хранилище.
+*   **Optimization:** Использование компонента `next/image` для динамического ресайзинга и конвертации форматов.
 
-## Learn More
+## Структура кода
+*   `src/app/` — роутинг, серверные компоненты и Streaming UI.
+*   `src/components/` — разделение на переиспользуемые UI-атомы и бизнес-блоки.
+*   `src/lib/` — конфигурация клиентов (Auth, Convex) и утилиты.
+*   `convex/` — схема базы данных, реактивные запросы (Query) и транзакционные мутации (Mutation).
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+*Примечание: Проект требует развернутого инстанса Convex и настроенных переменных окружения для полной работоспособности.*
